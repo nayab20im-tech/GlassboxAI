@@ -22,6 +22,7 @@ export default function App() {
   const [factValue, setFactValue] = useState("");
   const [showRawJson, setShowRawJson] = useState(false);
   const [showSystemPrompt, setShowSystemPrompt] = useState(false);
+  const [theme, setTheme] = useState(() => localStorage.getItem("glassbox-theme") || "system");
 
   const chatEndRef = useRef(null);
 
@@ -48,6 +49,19 @@ export default function App() {
   useEffect(() => {
     loadState();
   }, []);
+
+  useEffect(() => {
+    const media = window.matchMedia("(prefers-color-scheme: dark)");
+    const apply = () => {
+      document.documentElement.dataset.theme = theme === "system" ? (media.matches ? "dark" : "light") : theme;
+    };
+    localStorage.setItem("glassbox-theme", theme);
+    apply();
+    if (theme === "system") {
+      media.addEventListener?.("change", apply);
+      return () => media.removeEventListener?.("change", apply);
+    }
+  }, [theme]);
 
   useEffect(() => {
     chatEndRef.current?.scrollIntoView({ behavior: "smooth" });
@@ -514,7 +528,13 @@ export default function App() {
               tokens)
             </p>
           </div>
-          <span className="status-pill">Live &middot; {state.backend}</span>
+          <div className="header-actions">
+            <label className="theme-label" htmlFor="theme-select">Theme</label>
+            <select id="theme-select" className="theme-select" value={theme} onChange={(e) => setTheme(e.target.value)} aria-label="Choose appearance">
+              <option value="light">Light</option><option value="dark">Dark</option><option value="system">System</option>
+            </select>
+            <span className="status-pill">Live &middot; {state.backend}</span>
+          </div>
         </header>
 
         {error && (
