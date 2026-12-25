@@ -23,7 +23,7 @@ from context_engine import ContextEngine
 from memory_base import BaseMemoryStore
 from memory_ram import RAMMemoryManager
 
-DEFAULT_MODEL = "gemini-2.5-flash-lite"
+DEFAULT_MODEL = "gemini-3.5-flash-lite"
 DEFAULT_SESSION = "vipin_main"
 DEFAULT_USER = "vipin"
 MAX_WINDOW_TOKENS = 2000
