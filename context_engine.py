@@ -208,9 +208,9 @@ class ContextEngine:
             warnings.append(f"Rolling summary skipped: {err}")
 
         return {
-            "fact_changes": maintenance["fact_changes"],
-            "summary_updated": maintenance["summary_updated"],
-            "warnings": maintenance["warnings"],
+            "fact_changes": fact_changes,
+            "summary_updated": summary_updated,
+            "warnings": warnings,
         }
 
     def chat_turn(
@@ -268,7 +268,7 @@ class ContextEngine:
             "output_tokens": output_tokens,
             "window_messages": len(updated_window),
             "window_tokens": updated_window_tokens,
-            "fact_changes": fact_changes,
-            "summary_updated": summary_updated,
-            "warnings": warnings,
+            "fact_changes": maintenance["fact_changes"],
+            "summary_updated": maintenance["summary_updated"],
+            "warnings": maintenance["warnings"],
         }
