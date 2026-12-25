@@ -1416,3 +1416,41 @@ body {
   .msg-bubble { max-width:92%; padding:12px 14px; }
   .chat-composer { width:calc(100% - 20px); padding:8px; }
 }
+
+/* Final precision pass: centered content, compact surfaces, cleaner geometry */
+.app-shell{width:min(calc(100vw - 28px),1680px);height:calc(100dvh - 28px);min-height:0;margin:14px auto;border-radius:14px;box-shadow:0 18px 54px rgba(35,31,58,.10)}
+.app-shell.sidebar-collapsed{grid-template-columns:88px minmax(0,1fr)}
+.app-shell.sidebar-expanded{grid-template-columns:270px minmax(0,1fr)}
+.sidebar{padding:18px 12px;gap:12px}
+.sidebar-collapsed .rail-toggle{top:66px;right:29px}
+.sidebar-collapsed .rail-nav{padding-top:46px;gap:10px}
+.rail-icon{width:40px;height:40px;border-radius:12px}
+.chat-main{min-height:0}
+.chat-header{min-height:72px;padding:14px clamp(22px,3vw,48px);justify-content:space-between}
+.chat-feed{flex:1 1 0;min-height:0;padding:26px clamp(24px,5vw,76px) 18px;gap:18px}
+.welcome-card{width:min(100%,700px);max-width:700px;margin:auto;padding:28px 30px;text-align:center;align-self:center;background:transparent;border:0;border-radius:0;box-shadow:none;backdrop-filter:none;transform:translateY(-8px)}
+.welcome-mark{width:54px;height:54px;margin:0 auto 18px;border-radius:15px}
+.welcome-eyebrow{display:block;margin-bottom:17px;font-size:10px;letter-spacing:.17em;line-height:1.4}
+.welcome-card h3{margin:0 0 14px;font-size:clamp(32px,3.2vw,48px);line-height:1.08;letter-spacing:-.055em}
+.welcome-card p{max-width:510px;margin:0 auto;font-size:14px;line-height:1.7}
+.welcome-note{margin-top:26px;display:flex;align-items:center;justify-content:center;gap:9px;font-size:12px}
+.chat-composer{flex:0 0 auto;width:min(calc(100% - 2 * clamp(24px,5vw,76px)),980px);margin:0 auto 22px;padding:9px 10px 9px 18px;display:flex;align-items:center;gap:12px;border-radius:16px;background:var(--composer-glass);border:1px solid var(--border);box-shadow:0 10px 32px rgba(38,33,65,.09)}
+.composer-input{display:block;width:100%;min-height:48px;max-height:130px;padding:13px 4px;margin:0;border:0;border-radius:8px;background:transparent;box-shadow:none;line-height:1.5;resize:vertical;text-align:left}
+.composer-input:focus{outline:none;border:0;box-shadow:none}
+.send-btn{min-width:88px;min-height:44px;padding:0 20px;border-radius:12px}
+.msg-row{align-items:flex-end}
+.msg-bubble{max-width:min(72%,740px);padding:14px 17px;border-radius:15px;line-height:1.6}
+.msg-user .msg-bubble{border-radius:15px 15px 4px 15px}
+.msg-model .msg-bubble{border-radius:15px 15px 15px 4px}
+.msg-meta{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:9px}
+:root[data-theme="light"] .chat-composer{background:rgba(255,255,255,.90);border-color:rgba(211,211,226,.78)}
+:root[data-theme="light"] .welcome-mark{background:linear-gradient(140deg,#e9a9d4,#b8baf2);box-shadow:0 8px 22px rgba(181,132,190,.16)}
+:root[data-theme="dark"] .chat-composer{background:rgba(29,31,46,.96);border-color:rgba(190,183,230,.18);box-shadow:0 12px 36px rgba(0,0,0,.24)}
+:root[data-theme="dark"] .welcome-card{color:#f3efff}
+:root[data-theme="dark"] .welcome-card h3 span,:root[data-theme="dark"] .welcome-card p,:root[data-theme="dark"] .welcome-note{color:#aaa7bd}
+:root[data-theme="dark"] .welcome-eyebrow{color:#df8bd0}
+:root[data-theme="dark"] .welcome-mark{background:linear-gradient(140deg,#8b5fae,#586bb5);box-shadow:0 8px 24px rgba(0,0,0,.22)}
+:root[data-theme="dark"] .composer-input{color:#f2effb}
+:root[data-theme="dark"] .composer-input::placeholder{color:#9290a7}
+@media(max-width:860px){.app-shell,.app-shell.sidebar-expanded,.app-shell.sidebar-collapsed{width:calc(100% - 16px);height:calc(100dvh - 16px);min-height:0;margin:8px;grid-template-columns:64px minmax(0,1fr);border-radius:12px}.app-shell.sidebar-expanded{grid-template-columns:230px minmax(0,1fr)}.chat-feed{padding:22px 18px 14px}.welcome-card{padding:22px 12px;transform:none}.chat-composer{width:calc(100% - 36px);margin-bottom:14px;padding:8px 9px 8px 14px}}
+@media(max-width:520px){.app-shell,.app-shell.sidebar-expanded,.app-shell.sidebar-collapsed{width:100%;height:100dvh;margin:0;border-radius:0}.chat-feed{padding:16px 12px 10px}.welcome-card h3{font-size:30px}.welcome-card p{font-size:13px}.chat-composer{width:calc(100% - 20px);margin-bottom:10px}.send-btn{min-width:66px;padding:0 12px}.msg-bubble{max-width:92%}}
