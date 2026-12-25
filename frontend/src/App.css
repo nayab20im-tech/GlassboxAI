@@ -594,3 +594,20 @@ body {
     height: 58vh;
   }
 }
+
+
+/* User-selectable Light, Dark and System appearance */
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f4f6fb; --surface: #ffffff; --surface-2: #edf1f7;
+  --border: #dce3ed; --text: #172033; --muted: #64748b;
+  --accent: #315ee8; --accent-hover: #244ac4;
+  --success: #15803d; --warn: #b45309; --danger: #dc2626;
+}
+:root[data-theme="dark"] { color-scheme: dark; }
+.header-actions { display:flex; align-items:center; gap:10px; }
+.theme-label { color:var(--muted); font-size:12px; font-weight:600; }
+.theme-select { background:var(--surface-2); color:var(--text); border:1px solid var(--border); border-radius:7px; padding:7px 10px; font-size:12px; }
+.theme-select:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+:root[data-theme="light"] .status-pill { color:#166534; background:#dcfce7; border-color:#bbf7d0; }
+@media (max-width:760px) { .header-actions { gap:6px; } .theme-label { display:none; } .status-pill { display:none; } }
