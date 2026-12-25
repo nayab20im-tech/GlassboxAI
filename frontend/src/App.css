@@ -927,3 +927,68 @@ body {
   .chat-composer { gap: 7px; }
   .send-btn { min-width: 66px; padding: 0 12px; }
 }
+
+
+/* Glassbox focused workspace refinement */
+:root {
+  --bg: #f7f8fc;
+  --surface: #ffffff;
+  --surface-2: #f1f2fa;
+  --border: #e6e8f1;
+  --text: #171a2b;
+  --muted: #858ba1;
+  --accent: #6657e8;
+  --accent-hover: #5142d2;
+}
+:root[data-theme="dark"] {
+  --bg: #0b1020;
+  --surface: #11182a;
+  --surface-2: #171f34;
+  --border: rgba(148,163,184,.16);
+  --text: #f2f3ff;
+  --muted: #929bb2;
+  --accent: #8a7cff;
+  --accent-hover: #7565f4;
+}
+.app-shell { grid-template-columns: 270px minmax(0,1fr); }
+.sidebar { padding: 22px 14px 16px; gap: 12px; }
+.brand { padding: 5px 7px 18px; border-bottom: 1px solid var(--border); }
+.brand h1 { font-size: 19px; letter-spacing: -.04em; }
+.brand .muted { font-size: 11px; margin-top: 3px; }
+.panel { padding: 13px; border-radius: 15px; background: var(--surface); box-shadow: 0 5px 22px rgba(25,32,70,.035); }
+.panel-title { font-size: 9px; letter-spacing: .13em; }
+.select, .input { border-radius: 11px; padding: 11px 12px; background: var(--surface-2); }
+.btn-row { grid-template-columns: 1.2fr .8fr auto; gap: 6px; }
+.btn { border-radius: 10px; padding: 10px 9px; font-size: 11px; }
+.btn-primary { background: linear-gradient(135deg,#8274f4,#5c4ddd); box-shadow: 0 7px 18px rgba(102,87,232,.2); }
+.usage-card { padding: 13px; border: 1px solid var(--border); border-radius: 14px; background: var(--surface); }
+.usage-heading { display:flex; justify-content:space-between; align-items:center; gap:8px; color:var(--muted); font-size:9px; font-weight:700; letter-spacing:.1em; }
+.usage-heading strong { color:var(--text); font-size:12px; letter-spacing:0; }
+.usage-heading small { color:var(--muted); font-size:10px; font-weight:500; }
+.usage-card .progress-track { margin-top:10px; height:5px; }
+.usage-meta { display:flex; justify-content:space-between; gap:4px; margin-top:9px; color:var(--muted); font-size:9px; }
+.tabs { border:0; background:var(--surface-2); border-radius:11px; padding:4px; }
+.tab { padding:9px 4px; font-size:10px; }
+.tab.active { background:var(--surface); color:var(--accent); box-shadow:0 2px 8px rgba(20,25,55,.07); }
+.tab-body { padding:12px 3px; }
+.stack-form { padding:12px; border:1px solid var(--border); border-radius:13px; background:var(--surface); }
+.checkbox-row { font-size:10px; }
+.empty-hint { padding:12px; border:1px dashed var(--border); border-radius:12px; text-align:center; }
+.chat-main { background: radial-gradient(ellipse at 50% -10%,rgba(125,108,245,.13),transparent 42%),var(--bg); }
+.chat-header { min-height:78px; padding:15px clamp(22px,4vw,64px); background:rgba(255,255,255,.72); }
+:root[data-theme="dark"] .chat-header { background:rgba(17,24,42,.78); }
+.chat-header h2 { font-size:15px; }
+.chat-feed { padding:36px clamp(22px,8vw,120px); gap:22px; }
+.msg-row { animation: messageIn .28s ease both; }
+@keyframes messageIn { from { opacity:0; transform:translateY(7px); } to { opacity:1; transform:translateY(0); } }
+.msg-bubble { max-width:min(72%,760px); padding:17px 20px; border-radius:19px; line-height:1.75; font-size:14px; }
+.msg-user .msg-bubble { background:linear-gradient(135deg,#8274f4,#594bd6); border-radius:19px 19px 5px 19px; box-shadow:0 10px 24px rgba(102,87,232,.17); }
+.msg-model .msg-bubble { background:var(--surface); border:1px solid var(--border); border-radius:19px 19px 19px 5px; box-shadow:0 8px 28px rgba(25,32,70,.045); }
+.msg-meta { color:var(--muted); }
+.tag-compressed { color:#b28a43; }
+.chat-composer { padding:15px clamp(22px,8vw,120px) 25px; background:linear-gradient(180deg,transparent,var(--bg) 22%); }
+.composer-input { min-height:60px; padding:18px 20px; border-radius:18px; background:var(--surface); box-shadow:0 10px 32px rgba(25,32,70,.07); }
+.composer-input::placeholder { color:#a0a5b5; }
+.send-btn { min-width:96px; border-radius:15px; }
+@media (max-width:860px) { .app-shell { grid-template-columns:1fr; } .sidebar { max-height:42vh; } }
+@media (max-width:520px) { .app-shell { grid-template-rows:minmax(220px,42vh) minmax(58vh,1fr); } .usage-meta { font-size:8px; } }
