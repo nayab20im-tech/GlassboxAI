@@ -13,6 +13,7 @@ export default function App() {
 
   // Sidebar UI state
   const [activeTab, setActiveTab] = useState("facts");
+  const [sidebarCollapsed, setSidebarCollapsed] = useState(true);
   const [showSuperseded, setShowSuperseded] = useState(false);
   const [newSessionName, setNewSessionName] = useState("");
   const [forkName, setForkName] = useState("");
@@ -237,7 +238,8 @@ export default function App() {
     : state.facts.filter((f) => f.status === "active");
 
   return (
-    <div className="app-shell">
+    <div className={`app-shell ${sidebarCollapsed ? "sidebar-collapsed" : "sidebar-expanded"}`}>
+
       {/* Toast Notifications */}
       <div className="toast-stack">
         {toasts.map((t) => (
@@ -249,6 +251,7 @@ export default function App() {
 
       {/* LEFT SIDEBAR: GLASS-BOX MEMORY INSPECTOR */}
       <aside className="sidebar">
+        <button className="rail-toggle" onClick={() => setSidebarCollapsed((v) => !v)} aria-label={sidebarCollapsed ? "Expand sidebar" : "Collapse sidebar"} title={sidebarCollapsed ? "Open memory panel" : "Collapse sidebar"}>{sidebarCollapsed ? "☰" : "×"}</button>
         <div className="brand">
           <div className="brand-dot" />
           <div>
@@ -258,6 +261,13 @@ export default function App() {
             </p>
           </div>
         </div>
+
+        <nav className="rail-nav" aria-label="Workspace navigation">
+          <button className="rail-icon active" title="New chat" onClick={() => { setSessionModal("new"); setSidebarCollapsed(false); }}>＋</button>
+          <button className={`rail-icon ${activeTab === "facts" ? "active" : ""}`} title="Memory facts" onClick={() => { setActiveTab("facts"); setSidebarCollapsed(false); }}>✧</button>
+          <button className={`rail-icon ${activeTab === "pins" ? "active" : ""}`} title="Pinned rules" onClick={() => { setActiveTab("pins"); setSidebarCollapsed(false); }}>⌑</button>
+          <button className={`rail-icon ${activeTab === "context" ? "active" : ""}`} title="Context inspector" onClick={() => { setActiveTab("context"); setSidebarCollapsed(false); }}>◫</button>
+        </nav>
 
         {/* Sessions */}
         <section className="panel">
