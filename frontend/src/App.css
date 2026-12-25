@@ -1559,3 +1559,164 @@ body { margin:0; padding:0; overflow:hidden; }
   .app-shell.sidebar-collapsed { grid-template-columns:60px minmax(0,1fr); }
   .app-shell.sidebar-expanded { grid-template-columns:210px minmax(0,1fr); }
 }
+
+
+/* ===== Sidebar rail cleanup + refined dark palette ===== */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #15141b;
+  --surface: #1d1b25;
+  --surface-2: #26232f;
+  --border: rgba(210,198,226,.13);
+  --text: #f3eff7;
+  --muted: #aaa2b4;
+  --accent: #c18acb;
+  --accent-hover: #d09ad9;
+  --panel-glass: #1d1b25;
+  --bubble-glass: #26232f;
+  --composer-glass: #211e29;
+  --glass-shadow: 0 16px 42px rgba(0,0,0,.24);
+  --page-glow-a: rgba(139,83,126,.13);
+  --page-glow-b: rgba(91,93,145,.13);
+  --page-glow-c: rgba(126,83,113,.10);
+}
+:root[data-theme="dark"] body {
+  background:
+    radial-gradient(ellipse at 8% 0%, rgba(151,91,137,.13), transparent 38%),
+    radial-gradient(ellipse at 92% 5%, rgba(91,99,157,.12), transparent 42%),
+    var(--bg);
+}
+:root[data-theme="dark"] .chat-main {
+  background:linear-gradient(145deg,rgba(48,39,54,.24),transparent 46%),var(--bg);
+}
+:root[data-theme="dark"] .msg-user .msg-bubble {
+  background:linear-gradient(135deg,#a66db2,#795f9e);
+  color:#fff;
+}
+:root[data-theme="dark"] .msg-model .msg-bubble {
+  background:#24212d;
+  border-color:rgba(216,197,225,.12);
+  color:#f0ebf4;
+}
+:root[data-theme="dark"] .btn-primary {
+  background:linear-gradient(135deg,#a975b5,#80649f);
+  box-shadow:0 5px 16px rgba(169,117,181,.16);
+}
+:root[data-theme="dark"] .btn-primary:hover:not(:disabled) {
+  background:linear-gradient(135deg,#ba86c5,#9274b0);
+}
+:root[data-theme="dark"] .rail-icon.active {
+  color:#f7eefa;
+  background:linear-gradient(145deg,rgba(193,138,203,.24),rgba(132,112,165,.20));
+  box-shadow:inset 0 0 0 1px rgba(220,184,224,.10);
+}
+:root[data-theme="dark"] .welcome-mark {
+  background:linear-gradient(145deg,#a975b5,#75639e);
+  box-shadow:0 9px 24px rgba(0,0,0,.22);
+}
+:root[data-theme="dark"] .status-pill {
+  color:#a8dfc0;
+  background:rgba(69,153,111,.13);
+  border-color:rgba(105,190,146,.18);
+}
+
+/* The collapsed rail should contain only navigation, not invisible panel space. */
+.app-shell.sidebar-collapsed .sidebar {
+  width:76px;
+  min-width:76px;
+  padding:18px 8px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:0;
+  overflow:hidden;
+  border:0;
+  border-right:1px solid var(--border);
+  border-radius:0;
+  box-shadow:none;
+  background:var(--surface);
+}
+.app-shell.sidebar-collapsed .brand {
+  width:100%;
+  min-height:50px;
+  height:50px;
+  margin:0 0 12px;
+  padding:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border:0;
+}
+.app-shell.sidebar-collapsed .brand > div:last-child { display:none; }
+.app-shell.sidebar-collapsed .brand-dot {
+  width:42px;
+  height:42px;
+  min-width:42px;
+  margin:0;
+  border-radius:13px;
+}
+.app-shell.sidebar-collapsed .rail-toggle {
+  position:static;
+  inset:auto;
+  display:grid;
+  place-items:center;
+  flex:0 0 36px;
+  width:38px;
+  height:36px;
+  margin:0 auto 18px;
+  padding:0;
+  border:0;
+  border-radius:9px;
+  background:transparent;
+  color:var(--muted);
+}
+.app-shell.sidebar-collapsed .rail-nav {
+  width:100%;
+  display:flex;
+  flex:0 0 auto;
+  flex-direction:column;
+  align-items:center;
+  justify-content:flex-start;
+  gap:12px;
+  margin:0;
+  padding:0;
+}
+.app-shell.sidebar-collapsed .rail-icon {
+  display:grid;
+  place-items:center;
+  flex:0 0 42px;
+  width:42px;
+  height:42px;
+  min-width:42px;
+  margin:0;
+  padding:0;
+  border-radius:12px;
+}
+.app-shell.sidebar-collapsed .panel,
+.app-shell.sidebar-collapsed .usage-card,
+.app-shell.sidebar-collapsed .tabs,
+.app-shell.sidebar-collapsed .tab-body {
+  display:none !important;
+}
+.app-shell.sidebar-collapsed .sidebar > * { flex-shrink:0; }
+.app-shell.sidebar-expanded .sidebar {
+  border-radius:0;
+  border-right:1px solid var(--border);
+}
+.app-shell,
+.app-shell.sidebar-collapsed,
+.app-shell.sidebar-expanded,
+.app-shell .sidebar,
+.app-shell .chat-main,
+.app-shell .chat-header {
+  border-radius:0 !important;
+}
+.app-shell { border:0 !important; box-shadow:none !important; }
+@media(max-width:860px) {
+  .app-shell.sidebar-collapsed { grid-template-columns:68px minmax(0,1fr); }
+  .app-shell.sidebar-collapsed .sidebar { width:68px; min-width:68px; }
+}
+@media(max-width:520px) {
+  .app-shell.sidebar-collapsed { grid-template-columns:60px minmax(0,1fr); }
+  .app-shell.sidebar-collapsed .sidebar { width:60px; min-width:60px; }
+}
