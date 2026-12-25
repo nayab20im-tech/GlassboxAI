@@ -549,12 +549,11 @@ export default function App() {
         <div className="chat-feed">
           {state.messages.length === 0 ? (
             <div className="welcome-card">
-              <h3>Context-Aware AI Memory Engine</h3>
-              <p>
-                Start chatting below. Watch the <strong>Memory Inspector</strong> on the left extract
-                durable facts, supersede outdated preferences, enforce pinned rules, and compress
-                older turns into a rolling summary in MongoDB.
-              </p>
+              <div className="welcome-mark">✦</div>
+              <span className="welcome-eyebrow">YOUR PERSONAL AI WORKSPACE</span>
+              <h3>Clear thoughts.<br /><span>Better conversations.</span></h3>
+              <p>Ask anything, explore ideas, or pick up where you left off. Glassbox keeps useful context close without getting in your way.</p>
+              <div className="welcome-note"><span className="welcome-pulse" /> Memory is ready when you are</div>
             </div>
           ) : (
             state.messages.map((msg) => (
