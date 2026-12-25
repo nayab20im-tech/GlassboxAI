@@ -73,16 +73,8 @@ class ContextEngine:
         self.enable_fact_extraction = enable_fact_extraction
 
     def count_tokens_safe(self, text: str) -> int:
-        try:
-            res = self.client.models.count_tokens(
-                model=self.model_name,
-                contents=text,
-            )
-            if res.total_tokens is not None:
-                return int(res.total_tokens)
-        except Exception:
-            pass
-        return max(1, len(text) // 4)
+        # Local estimate avoids a separate Gemini network request per message.
+        return max(1, (len(text) + 3) // 4)
 
     def build_system_instruction(self, memory: BaseMemoryStore) -> str:
         state = memory.get_session_state()
@@ -198,7 +190,32 @@ class ContextEngine:
         memory.record_usage(prompt_tokens, output_tokens, is_background=True)
         return True
 
-    def chat_turn(self, memory: BaseMemoryStore, user_input: str) -> dict[str, Any]:
+    def run_background_maintenance(
+        self, memory: BaseMemoryStore, user_input: str
+    ) -> dict[str, Any]:
+        """Run non-critical memory work after the user has received a reply."""
+        warnings: list[str] = []
+        fact_changes: list[dict[str, Any]] = []
+        try:
+            fact_changes = self.extract_and_store_facts(memory, user_input)
+        except Exception as err:
+            warnings.append(f"Fact extraction skipped: {err}")
+
+        summary_updated = False
+        try:
+            summary_updated = self.maybe_summarize(memory)
+        except Exception as err:
+            warnings.append(f"Rolling summary skipped: {err}")
+
+        return {
+            "fact_changes": maintenance["fact_changes"],
+            "summary_updated": maintenance["summary_updated"],
+            "warnings": maintenance["warnings"],
+        }
+
+    def chat_turn(
+        self, memory: BaseMemoryStore, user_input: str, run_maintenance: bool = True
+    ) -> dict[str, Any]:
         clean_input = memory.validate_input(user_input)
         user_tokens = self.count_tokens_safe(clean_input)
 
@@ -235,18 +252,11 @@ class ContextEngine:
             memory.rollback_last_user_message()
             raise
 
-        warnings: list[str] = []
-        fact_changes: list[dict[str, Any]] = []
-        try:
-            fact_changes = self.extract_and_store_facts(memory, clean_input)
-        except Exception as err:
-            warnings.append(f"Fact extraction skipped: {err}")
-
-        summary_updated = False
-        try:
-            summary_updated = self.maybe_summarize(memory)
-        except Exception as err:
-            warnings.append(f"Rolling summary skipped: {err}")
+        maintenance = (
+            self.run_background_maintenance(memory, clean_input)
+            if run_maintenance
+            else {"fact_changes": [], "summary_updated": False, "warnings": []}
+        )
 
         updated_window, updated_window_tokens = memory.get_context_window(
             self.max_window_tokens
