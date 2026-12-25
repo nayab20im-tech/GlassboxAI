@@ -252,16 +252,16 @@ export default function App() {
         <div className="brand">
           <div className="brand-dot" />
           <div>
-            <h1>Memory Engine</h1>
+            <h1>Glassbox</h1>
             <p className="muted">
-              {state.backend} &middot; {state.model}
+              Your AI workspace
             </p>
           </div>
         </div>
 
         {/* Sessions */}
         <section className="panel">
-          <div className="panel-title">Sessions</div>
+          <div className="panel-title">CHATS</div>
           <select
             className="select"
             value={state.session_id}
@@ -279,13 +279,13 @@ export default function App() {
               className="btn"
               onClick={() => setSessionModal(sessionModal === "new" ? null : "new")}
             >
-              + New Chat
+              ＋ New chat
             </button>
             <button
               className="btn"
               onClick={() => setSessionModal(sessionModal === "fork" ? null : "fork")}
             >
-              Fork Branch
+              Fork
             </button>
             <button className="btn btn-danger" onClick={handleClearSession}>
               Clear
@@ -302,7 +302,7 @@ export default function App() {
             >
               <input
                 className="input"
-                placeholder="Session name (e.g. rag_notes)"
+                placeholder="Name this chat"
                 value={newSessionName}
                 onChange={(e) => setNewSessionName(e.target.value)}
                 autoFocus
@@ -317,7 +317,7 @@ export default function App() {
             <form className="inline-form" onSubmit={handleForkSession}>
               <input
                 className="input"
-                placeholder="Branch name (e.g. experiment_v2)"
+                placeholder="Name this branch"
                 value={forkName}
                 onChange={(e) => setForkName(e.target.value)}
                 autoFocus
@@ -329,36 +329,19 @@ export default function App() {
           )}
         </section>
 
-        {/* Token Budget & Telemetry */}
-        <section className="panel">
-          <div className="panel-title">
-            <span>Token Budget</span>
-            <span className="muted">
-              {state.window_tokens} / {state.max_window_tokens} tok
-            </span>
+        {/* Compact usage summary */}
+        <section className="usage-card">
+          <div className="usage-heading">
+            <span>CONTEXT USAGE</span>
+            <strong>{state.window_tokens.toLocaleString()} <small>/ {state.max_window_tokens.toLocaleString()}</small></strong>
           </div>
           <div className="progress-track">
             <div className="progress-fill" style={{ width: `${budgetPct}%` }} />
           </div>
-          <div className="metrics-grid">
-            <div className="metric-card">
-              <span className="metric-val">{state.stats.total_turns}</span>
-              <span className="metric-label">Turns</span>
-            </div>
-            <div className="metric-card">
-              <span className="metric-val">{state.stats.archived_messages}</span>
-              <span className="metric-label">Archived</span>
-            </div>
-            <div className="metric-card">
-              <span className="metric-val">
-                {state.stats.grand_total_tokens.toLocaleString()}
-              </span>
-              <span className="metric-label">Total Tok</span>
-            </div>
-            <div className="metric-card">
-              <span className="metric-val">{state.stats.summary_updates}</span>
-              <span className="metric-label">Summaries</span>
-            </div>
+          <div className="usage-meta">
+            <span>{state.stats.total_turns} turns</span>
+            <span>{state.stats.archived_messages} archived</span>
+            <span>{state.stats.summary_updates} summaries</span>
           </div>
         </section>
 
@@ -428,16 +411,16 @@ export default function App() {
               )}
 
               <form className="stack-form" onSubmit={handleAddFact}>
-                <div className="panel-title">Add / Update Fact</div>
+                <div className="panel-title">SAVE A MEMORY</div>
                 <input
                   className="input"
-                  placeholder="Key (e.g. database)"
+                  placeholder="Fact name"
                   value={factKey}
                   onChange={(e) => setFactKey(e.target.value)}
                 />
                 <input
                   className="input"
-                  placeholder="Value (e.g. MongoDB)"
+                  placeholder="What should I remember?"
                   value={factValue}
                   onChange={(e) => setFactValue(e.target.value)}
                 />
@@ -474,10 +457,10 @@ export default function App() {
               )}
 
               <form className="stack-form" onSubmit={handleAddPin}>
-                <div className="panel-title">Pin Permanent Rule</div>
+                <div className="panel-title">PIN A RULE</div>
                 <input
                   className="input"
-                  placeholder="e.g. Reply in under 3 concise sentences."
+                  placeholder="Add a rule to always follow"
                   value={pinText}
                   onChange={(e) => setPinText(e.target.value)}
                 />
@@ -522,7 +505,7 @@ export default function App() {
       <main className="chat-main">
         <header className="chat-header">
           <div>
-            <h2>Session: {state.session_id}</h2>
+            <h2>{state.session_id}</h2>
             <p className="muted">
               Active raw window: {state.stats.active_window_messages} messages (~{state.window_tokens}{" "}
               tokens)
@@ -589,7 +572,7 @@ export default function App() {
           <textarea
             className="composer-input"
             rows={1}
-            placeholder={`Message [${state.session_id}]... (Enter to send, Shift+Enter for newline)`}
+            placeholder="Ask Glassbox anything..."
             value={input}
             onChange={(e) => setInput(e.target.value)}
             onKeyDown={(e) => {
