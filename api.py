@@ -49,14 +49,14 @@ def _create_genai_client() -> genai.Client:
         api_key=api_key,
         http_options=types.HttpOptions(
             retry_options=types.HttpRetryOptions(
-                attempts=5,
-                initial_delay=1.0,
-                max_delay=16.0,
+                attempts=2,
+                initial_delay=0.5,
+                max_delay=2.0,
                 exp_base=2.0,
                 jitter=1.0,
                 http_status_codes=[408, 429, 500, 502, 503, 504],
             ),
-            timeout=60 * 1000,
+            timeout=35 * 1000,
         ),
     )
 
