@@ -189,16 +189,36 @@ def chat():
     with _lock:
         try:
             _select_session(session_id)
-            result = _engine.chat_turn(_memory, message)
+            task_session = _memory.session_id
+            result = _engine.chat_turn(_memory, message, run_maintenance=False)
+            response_state = _serialize_state()
+
+            # Fact extraction and summarization are useful but should not delay
+            # the visible assistant reply. Run them after this request releases
+            # the lock, then restore whichever session is currently selected.
+            def maintain_memory() -> None:
+                with _lock:
+                    active_session = _memory.session_id
+                    try:
+                        _select_session(task_session)
+                        _engine.run_background_maintenance(_memory, message)
+                    except Exception as background_err:
+                        app.logger.warning("Background memory maintenance failed: %s", background_err)
+                    finally:
+                        _select_session(active_session)
+
+            threading.Thread(target=maintain_memory, daemon=True).start()
+
             return jsonify(
                 {
                     "reply": result["reply"],
                     "prompt_tokens": result["prompt_tokens"],
                     "output_tokens": result["output_tokens"],
-                    "fact_changes": result["fact_changes"],
-                    "summary_updated": result["summary_updated"],
-                    "warnings": result["warnings"],
-                    "state": _serialize_state(),
+                    "fact_changes": [],
+                    "summary_updated": False,
+                    "memory_processing": "background",
+                    "warnings": [],
+                    "state": response_state,
                 }
             )
         except ValueError as err:
