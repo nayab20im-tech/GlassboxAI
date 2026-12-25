@@ -230,6 +230,8 @@ class ContextEngine:
                 contents=window,
                 config=types.GenerateContentConfig(
                     system_instruction=system_prompt,
+                    temperature=0.4,
+                    max_output_tokens=256,
                 ),
             )
 
